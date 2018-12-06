@@ -154,6 +154,9 @@ if(redeemResult.getAmount() < 50000){
 if(redeemResult.getAmount() <= 50000){
 // ~50000 일 경우
 }
+if(redeemResult.getAmount() == 50000){
+// 정확히 50000원 일 경우
+}
 ```
 
 ### 문자열
@@ -164,6 +167,9 @@ minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록
 ```
 이해되셨나요? 우선 문자열은 \`으로 열려서 \`으로 닫힙니다. 그 안에 함수(redeemResult.getErrorReason() 등)이나 변수(직접 찾아보세요)를 사용할 때는 `${변수/함수}` 이렇게 쓰면 됩니다.
 
+### 반환?
+제가 아까 설명하면서, 반환이라는 말을 썼는데, 익숙하지 않으시죠?
+반환은 특정 함수를 처리하고 나오는 결과입니다. 이에 대해서는 설명하기 좀 어렵네요..
 
 # 아직도 이해되지 않았다면?
 고객센터에 글을 남겨주세요. 언제든지 환영합니다!
