@@ -2,6 +2,9 @@ Welcome to the culture-mc-process-docs wiki!
 
 우선, 읽기 전에 기초 자바스크립트 문법을 익히고 오시면 좋습니다.
 
+뭐.. 일단 천천히 쭉 내려보세요.
+
+# 객체 설명
 기본적으로, 총 3가지의 객체가 제공됩니다.
 ## serverRequest
 사용자가 서버에 충전 요청을 한 값을 나타냅니다.
@@ -98,3 +101,71 @@ redeemResult.addConsoleCommand('say 시공조아') // 아무것도 반환하지 
 minecraftResponse.addConsoleCommand(`캐시 충전 ${serverRequest.getUsername()} ${redeemResult.getAmount()}`);
 ```
 
+### minecraftResponse.end()
+지금까지의 모든 메시지/명령어 추가를 마치고 서버에서 실행합니다.
+
+**주의** 반드시 마지막에 **무조건** 실행해 주세요. 그렇지 않으면 오류가 발생합니다.
+```javascript
+minecraftResponse.end()
+```
+
+# 그래서 어쩌라고?
+> 전 프로그래밍 하나도 몰라서 못해요 ㅠㅠ
+
+## 자바스크립트 문법
+다 설명하려면 엄청 깁니다. 꼭 필요한 필수적인 것만 설명합니다.
+### if문
+if문은 "만약 ~~라면"입니다. 기본적으로 요렇게 생긴 녀석입니다.
+```javascript
+if(조건){
+조건에 맞으면 실행될 일
+} else {
+조건에 맞지 않으면 실행될 일
+}
+```
+필요하다면 이렇게 줄일 수도 있습니다.
+```javascript
+if(조건){
+조건에 맞으면 실행될 일
+}
+```
+조건이 true라면 조건에 맞을 때, false라면 조건에 맞지 않을 때의 일로 연결됩니다.
+
+**TIP** `redeemResult.getResult()`는 자체적으로 true/false를 반환하므로, 그냥 바로 이런 식으로 쓰면 됩니다.
+```javascript
+if(redeemResult.getResult()){
+성공 시
+} else {
+실패 시
+}
+```
+### 연산자
+아까 조건문을 다뤘는데, 연산자는 주어진 값을 비교해서 true/false를 반환합니다.
+```javascript
+if(redeemResult.getAmount() > 50000){
+// 50001~ 일 경우
+}
+if(redeemResult.getAmount() >= 50000){
+// 50000~ 일 경우
+}
+if(redeemResult.getAmount() < 50000){
+// ~50001 일 경우
+}
+if(redeemResult.getAmount() <= 50000){
+// ~50000 일 경우
+}
+```
+
+### 문자열
+문자열은 우리가 그냥 보는 글자들을 의미합니다. 그리 어렵지 않아요.
+예전 자바스크립트에서는 문자를 합치면 보기 좀 힘들었지만, 최신 버전의 ECMAScript에서는 더 깔끔한 문법을 쓸 수 있어요.
+```javascript
+minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록에 실패했습니다: ${redeemResult.getErrorReason()}`));
+```
+이해되셨나요? 우선 문자열은 \`으로 열려서 \`으로 닫힙니다. 그 안에 함수(redeemResult.getErrorReason() 등)이나 변수(직접 찾아보세요)를 사용할 때는 `${변수/함수}` 이렇게 쓰면 됩니다.
+
+
+# 아직도 이해되지 않았다면?
+고객센터에 글을 남겨주세요. 언제든지 환영합니다!
+010-5904-5262
+castarnet@gmail.com
