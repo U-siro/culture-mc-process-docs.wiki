@@ -80,7 +80,7 @@ redeemResult.isHardFail() // null을 반환합니다.
 
 굳이 이 함수를 쓰지 않으셔도 색깔 있는 문자열을 출력할 수 있습니다. 다만, 코드를 보는 편의성을 위해 coloredString을 사용하는 것을 강력하게 추천드립니다. 참고로, coloredString은 단순히 색깔이 들어간 값을 반환만 합니다. 출력은 직접 addMessage로 하셔야 합니다.
 ```javascript
-redeemResult.coloredString('cl', '시공조아') // "§c§l시공조아"를 반환합니다.
+minecraftResponse.coloredString('cl', '시공조아') // "§c§l시공조아"를 반환합니다.
 // 활용 예시
 minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록에 실패했습니다: ${redeemResult.getErrorReason()}`));
 ```
@@ -88,7 +88,7 @@ minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록
 ### minecraftResponse.addMessage(내용)
 유저에게 보일 메시지를 추가합니다.
 ```javascript
-redeemResult.addMessage('시공조아') // 아무것도 반환하지 않습니다.
+minecraftResponse.addMessage('시공조아') // 아무것도 반환하지 않습니다.
 // 활용 예시
 minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록에 실패했습니다: ${redeemResult.getErrorReason()}`));
 ```
@@ -96,7 +96,7 @@ minecraftResponse.addMessage(minecraftResponse.coloredString('cl', `후원등록
 ### minecraftResponse.addConsoleCommand(명령어)
 콘솔(cmd창, 버킷으로도 불림)에서 실행할 명령어를 추가합니다.
 ```javascript
-redeemResult.addConsoleCommand('say 시공조아') // 아무것도 반환하지 않습니다.
+minecraftResponse.addConsoleCommand('say 시공조아') // 아무것도 반환하지 않습니다.
 // 활용 예시
 minecraftResponse.addConsoleCommand(`캐시 충전 ${serverRequest.getUsername()} ${redeemResult.getAmount()}`);
 ```
